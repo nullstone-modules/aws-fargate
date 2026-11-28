@@ -17,10 +17,16 @@ Security scanning is graciously provided by Bridgecrew. Bridgecrew is the leadin
 
 ## Inputs
 
+- `enable_container_insights: bool` (default `true`)
+  - Turns CloudWatch Container Insights on or off for the cluster. Container Insights publishes per-service CPU, memory, network, and storage metrics to `ECS/ContainerInsights`, billed as CloudWatch custom metrics (roughly 15 per service plus cluster-level metrics). Set to `false` to stop the charge; apps then chart from the free `AWS/ECS` metrics where they can.
+
 - `executions_retention_in_days: number` (default `30`)
   - Days to keep ECS task state-change events. Sets how far back Nullstone shows task-app execution history.
 
 ## Outputs
+
+- `container_insights_enabled: bool`
+  - Whether Container Insights is enabled on the cluster. Apps use it to pick the CloudWatch metrics namespace to chart from.
 
 - `executions_log_group_name: string`
   - CloudWatch log group holding ECS task state-change events for the cluster.
